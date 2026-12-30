@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Natural unbleached cotton background -->
+    <path android:fillColor="#EDE0CC" android:pathData="M0,0h320v240h-320z" />
+    <!-- Tamarind-pen dark outline frame -->
+    <path android:fillColor="#00000000" android:strokeColor="#4E3528" android:strokeWidth="4"
+        android:pathData="M16,16h288v208h-288z" />
+    <path android:fillColor="#00000000" android:strokeColor="#A6442A" android:strokeWidth="2"
+        android:pathData="M24,24h272v192h-272z" />
+    <!-- Central botanical vine stem -->
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M160,204C138,158 182,118 160,54" />
+    <!-- Flowering madder-red blooms -->
+    <path android:fillColor="#A6442A" android:pathData="M160,36a22,22 0 1,0 0,44a22,22 0 1,0 0,-44z" />
+    <path android:fillColor="#F5E6C4" android:pathData="M160,48a10,10 0 1,0 0,20a10,10 0 1,0 0,-20z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M104,104a18,18 0 1,0 0,36a18,18 0 1,0 0,-36z" />
+    <path android:fillColor="#E8C068" android:pathData="M104,114a8,8 0 1,0 0,16a8,8 0 1,0 0,-16z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M216,104a18,18 0 1,0 0,36a18,18 0 1,0 0,-36z" />
+    <path android:fillColor="#E8C068" android:pathData="M216,114a8,8 0 1,0 0,16a8,8 0 1,0 0,-16z" />
+    <!-- Botanical leaves -->
+    <path android:fillColor="#5E4335" android:pathData="M158,158C122,148 92,162 84,186C116,192 146,182 158,158Z" />
+    <path android:fillColor="#5E4335" android:pathData="M162,158C198,148 228,162 236,186C204,192 174,182 162,158Z" />
+    <!-- Kalam pen accents -->
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="2"
+        android:pathData="M160,36a22,22 0 1,0 0,44a22,22 0 1,0 0,-44z" />
+</vector>
