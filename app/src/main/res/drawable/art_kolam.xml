@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Deep warm earthen floor -->
+    <path android:fillColor="#5B2618" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#471C11" android:pathData="M0,120h320v120h-320z" />
+    <!-- Subtle framing border -->
+    <path android:fillColor="#00000000" android:strokeColor="#C5932C" android:strokeWidth="2.5" android:strokeAlpha="0.55"
+        android:pathData="M18,18h284v204h-284z" />
+    <path android:fillColor="#00000000" android:strokeColor="#F5E6C4" android:strokeWidth="1.2" android:strokeAlpha="0.35"
+        android:pathData="M26,26h268v188h-268z" />
+    <!-- Concentric kolam halo -->
+    <path android:fillColor="#2D1E16" android:fillAlpha="0.45"
+        android:pathData="M160,34a86,86 0 1,0 0,172a86,86 0 1,0 0,-172z" />
+    <path android:fillColor="#00000000" android:strokeColor="#C5932C" android:strokeWidth="2"
+        android:pathData="M160,40a80,80 0 1,0 0,160a80,80 0 1,0 0,-160z" />
+    <!-- Outer diamond star -->
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="3.2" android:strokeLineJoin="round"
+        android:pathData="M160,48L232,120L160,192L88,120Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#F5E6C4" android:strokeWidth="2.4" android:strokeLineJoin="round"
+        android:pathData="M108,68L212,68L212,172L108,172Z" />
+    <!-- Continuous pulli kolam loops -->
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M132,120C132,64 188,64 188,120C188,176 132,176 132,120Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M160,92C104,92 104,148 160,148C216,148 216,92 160,92Z" />
+    <!-- Pulli dots -->
+    <path android:fillColor="#E8C068" android:pathData="M160,72a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#E8C068" android:pathData="M160,158a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#E8C068" android:pathData="M116,115a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#E8C068" android:pathData="M204,115a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M160,111a9,9 0 1,0 0,18a9,9 0 1,0 0,-18z" />
+    <path android:fillColor="#A6442A" android:pathData="M160,115a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+</vector>
