@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Warm antique gold-brown backdrop -->
+    <path android:fillColor="#5C3D18" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="2" android:strokeAlpha="0.3"
+        android:pathData="M160,18a102,102 0 1,0 0,204a102,102 0 1,0 0,-204z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="1.5" android:strokeAlpha="0.25"
+        android:pathData="M160,30a90,90 0 1,0 0,180a90,90 0 1,0 0,-180z" />
+    <!-- Parai frame drum -->
+    <path android:fillColor="#2D1E16" android:pathData="M160,44a76,76 0 1,0 0,152a76,76 0 1,0 0,-152z" />
+    <path android:fillColor="#F5E6C4" android:pathData="M160,54a66,66 0 1,0 0,132a66,66 0 1,0 0,-132z" />
+    <path android:fillColor="#EDE0CC" android:pathData="M160,72a48,48 0 1,0 0,96a48,48 0 1,0 0,-96z" />
+    <path android:fillColor="#00000000" android:strokeColor="#A6442A" android:strokeWidth="3"
+        android:pathData="M160,54a66,66 0 1,0 0,132a66,66 0 1,0 0,-132z" />
+    <path android:fillColor="#00000000" android:strokeColor="#C5932C" android:strokeWidth="2"
+        android:pathData="M160,72a48,48 0 1,0 0,96a48,48 0 1,0 0,-96z" />
+    <!-- Tension notches -->
+    <path android:fillColor="#C5932C" android:pathData="M160,48a4,4 0 1,0 0,8a4,4 0 1,0 0,-8z" />
+    <path android:fillColor="#C5932C" android:pathData="M160,184a4,4 0 1,0 0,8a4,4 0 1,0 0,-8z" />
+    <path android:fillColor="#C5932C" android:pathData="M88,116a4,4 0 1,0 0,8a4,4 0 1,0 0,-8z" />
+    <path android:fillColor="#C5932C" android:pathData="M232,116a4,4 0 1,0 0,8a4,4 0 1,0 0,-8z" />
+    <!-- Crossed bamboo drumsticks -->
+    <path android:fillColor="#00000000" android:strokeColor="#7D2E1A" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M78,196L242,44" />
+    <path android:fillColor="#00000000" android:strokeColor="#C5932C" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M78,44L242,196" />
+    <path android:fillColor="#2D1E16" android:pathData="M160,111a9,9 0 1,0 0,18a9,9 0 1,0 0,-18z" />
+</vector>
