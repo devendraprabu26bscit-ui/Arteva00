@@ -1,0 +1,46 @@
+com.arteva.folkarts.app-animation-release-0 C:\Users\S Prada\.gradle\caches\transforms-3\005d3a85a1233ebca3900352762c8d3c\transformed\animation-release\res
+com.arteva.folkarts.app-annotation-experimental-1.4.0-1 C:\Users\S Prada\.gradle\caches\transforms-3\06193aadabb3be1ea3af1ed6a7e9be8d\transformed\annotation-experimental-1.4.0\res
+com.arteva.folkarts.app-foundation-layout-release-2 C:\Users\S Prada\.gradle\caches\transforms-3\144a76c28d7f2386a15b191e7bedf7b6\transformed\foundation-layout-release\res
+com.arteva.folkarts.app-ui-release-3 C:\Users\S Prada\.gradle\caches\transforms-3\1c9379d07a71984a5550d2cb6838792f\transformed\ui-release\res
+com.arteva.folkarts.app-ui-geometry-release-4 C:\Users\S Prada\.gradle\caches\transforms-3\236f40fc5a6ecc67ddc57b74b1ec757f\transformed\ui-geometry-release\res
+com.arteva.folkarts.app-savedstate-1.2.1-5 C:\Users\S Prada\.gradle\caches\transforms-3\251181799ec1d9ae1bd078ed42b77909\transformed\savedstate-1.2.1\res
+com.arteva.folkarts.app-customview-poolingcontainer-1.0.0-6 C:\Users\S Prada\.gradle\caches\transforms-3\26bc7ca89e5dd572cad73484f8f7c921\transformed\customview-poolingcontainer-1.0.0\res
+com.arteva.folkarts.app-ui-util-release-7 C:\Users\S Prada\.gradle\caches\transforms-3\2a15cac4ff78391ecfe7f13883dc5fba\transformed\ui-util-release\res
+com.arteva.folkarts.app-core-runtime-2.2.0-8 C:\Users\S Prada\.gradle\caches\transforms-3\2bddf0c5812bc4b5a091be1b1e2b8c8e\transformed\core-runtime-2.2.0\res
+com.arteva.folkarts.app-ui-tooling-preview-release-9 C:\Users\S Prada\.gradle\caches\transforms-3\2e7eccc734df9a1e02ad79c1861097dc\transformed\ui-tooling-preview-release\res
+com.arteva.folkarts.app-runtime-release-10 C:\Users\S Prada\.gradle\caches\transforms-3\31185469d880aab1f43bd235ab9cf27a\transformed\runtime-release\res
+com.arteva.folkarts.app-lifecycle-viewmodel-2.7.0-11 C:\Users\S Prada\.gradle\caches\transforms-3\3e6bbf7c8c1477ce1fd30b62defc9e0d\transformed\lifecycle-viewmodel-2.7.0\res
+com.arteva.folkarts.app-activity-compose-1.8.2-12 C:\Users\S Prada\.gradle\caches\transforms-3\40d9225472b58baf54a2fa5b206ec5e3\transformed\activity-compose-1.8.2\res
+com.arteva.folkarts.app-ui-text-release-13 C:\Users\S Prada\.gradle\caches\transforms-3\410b519f81832a2b9ba0b84b80b48703\transformed\ui-text-release\res
+com.arteva.folkarts.app-lifecycle-viewmodel-ktx-2.7.0-14 C:\Users\S Prada\.gradle\caches\transforms-3\4d71f3b7f3eee4a7b4de6c1f429598c7\transformed\lifecycle-viewmodel-ktx-2.7.0\res
+com.arteva.folkarts.app-lifecycle-runtime-2.7.0-15 C:\Users\S Prada\.gradle\caches\transforms-3\4d768011a79a76c47023a51319efc722\transformed\lifecycle-runtime-2.7.0\res
+com.arteva.folkarts.app-emoji2-1.3.0-16 C:\Users\S Prada\.gradle\caches\transforms-3\533b4f572488910dc55ec97f59a44893\transformed\emoji2-1.3.0\res
+com.arteva.folkarts.app-activity-ktx-1.8.2-17 C:\Users\S Prada\.gradle\caches\transforms-3\597be466a754bcae0a0022e81933ac3f\transformed\activity-ktx-1.8.2\res
+com.arteva.folkarts.app-lifecycle-livedata-core-2.7.0-18 C:\Users\S Prada\.gradle\caches\transforms-3\5ccad40ebfc2ef7d6d2c2f05e7e97a89\transformed\lifecycle-livedata-core-2.7.0\res
+com.arteva.folkarts.app-material3-release-19 C:\Users\S Prada\.gradle\caches\transforms-3\70da38e3e1bb63e7bcdb3296781c51e7\transformed\material3-release\res
+com.arteva.folkarts.app-savedstate-ktx-1.2.1-20 C:\Users\S Prada\.gradle\caches\transforms-3\73e02f6df819862324810a84bb679961\transformed\savedstate-ktx-1.2.1\res
+com.arteva.folkarts.app-ui-tooling-data-release-21 C:\Users\S Prada\.gradle\caches\transforms-3\77254c63a69e32483dfa9819f4776b82\transformed\ui-tooling-data-release\res
+com.arteva.folkarts.app-lifecycle-process-2.7.0-22 C:\Users\S Prada\.gradle\caches\transforms-3\80a391f4a6ca4046dd42f2bc06472862\transformed\lifecycle-process-2.7.0\res
+com.arteva.folkarts.app-material-icons-core-release-23 C:\Users\S Prada\.gradle\caches\transforms-3\827f0e68905c70dcb2f9cecf8ff12211\transformed\material-icons-core-release\res
+com.arteva.folkarts.app-startup-runtime-1.1.1-24 C:\Users\S Prada\.gradle\caches\transforms-3\8fbd0e119f955d2c8369fd96aef4a0d3\transformed\startup-runtime-1.1.1\res
+com.arteva.folkarts.app-foundation-release-25 C:\Users\S Prada\.gradle\caches\transforms-3\91f05e921b5fd14e97c5d59a0969efb1\transformed\foundation-release\res
+com.arteva.folkarts.app-profileinstaller-1.3.0-26 C:\Users\S Prada\.gradle\caches\transforms-3\9367418deccae7f5f68a740ba4295d25\transformed\profileinstaller-1.3.0\res
+com.arteva.folkarts.app-core-1.12.0-27 C:\Users\S Prada\.gradle\caches\transforms-3\9bbaebdf655faff993c0bc5d32b6667c\transformed\core-1.12.0\res
+com.arteva.folkarts.app-ui-graphics-release-28 C:\Users\S Prada\.gradle\caches\transforms-3\a2bb83b910e9ddd3c1db1a4cbab97aed\transformed\ui-graphics-release\res
+com.arteva.folkarts.app-material-release-29 C:\Users\S Prada\.gradle\caches\transforms-3\a5036b6c3ff61996de9530b59dcfa261\transformed\material-release\res
+com.arteva.folkarts.app-ui-test-manifest-1.6.1-30 C:\Users\S Prada\.gradle\caches\transforms-3\a989e2d81554b6a24318b89a04633a0b\transformed\ui-test-manifest-1.6.1\res
+com.arteva.folkarts.app-lifecycle-viewmodel-savedstate-2.7.0-31 C:\Users\S Prada\.gradle\caches\transforms-3\b47c39060b2b8655c3431088f3c5df7b\transformed\lifecycle-viewmodel-savedstate-2.7.0\res
+com.arteva.folkarts.app-runtime-saveable-release-32 C:\Users\S Prada\.gradle\caches\transforms-3\c6beb74fc23854248544a81f216eadf8\transformed\runtime-saveable-release\res
+com.arteva.folkarts.app-core-ktx-1.12.0-33 C:\Users\S Prada\.gradle\caches\transforms-3\d9478d656a0a6f109b061e0ce9ebc7ce\transformed\core-ktx-1.12.0\res
+com.arteva.folkarts.app-activity-1.8.2-34 C:\Users\S Prada\.gradle\caches\transforms-3\dee5e174aefd5bc49efd5288bff9ec84\transformed\activity-1.8.2\res
+com.arteva.folkarts.app-ui-unit-release-35 C:\Users\S Prada\.gradle\caches\transforms-3\e5f7e1e6f9f8dda35a735a73e6e8cb6a\transformed\ui-unit-release\res
+com.arteva.folkarts.app-ui-tooling-release-36 C:\Users\S Prada\.gradle\caches\transforms-3\e9ddd9ce87b40d21ebadf2dd8e19242e\transformed\ui-tooling-release\res
+com.arteva.folkarts.app-lifecycle-runtime-ktx-2.7.0-37 C:\Users\S Prada\.gradle\caches\transforms-3\f19b31675546135cc3dadefea6538a70\transformed\lifecycle-runtime-ktx-2.7.0\res
+com.arteva.folkarts.app-animation-core-release-38 C:\Users\S Prada\.gradle\caches\transforms-3\f6c78256ab6790bb547db60429aff6fc\transformed\animation-core-release\res
+com.arteva.folkarts.app-material-ripple-release-39 C:\Users\S Prada\.gradle\caches\transforms-3\fc54ded886492be6c12b7046951871b4\transformed\material-ripple-release\res
+com.arteva.folkarts.app-resValues-40 D:\ARTEVA\app\build\generated\res\resValues\debug
+com.arteva.folkarts.app-packageDebugResources-41 D:\ARTEVA\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.arteva.folkarts.app-packageDebugResources-42 D:\ARTEVA\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.arteva.folkarts.app-merged_res-43 D:\ARTEVA\app\build\intermediates\merged_res\debug
+com.arteva.folkarts.app-debug-44 D:\ARTEVA\app\src\debug\res
+com.arteva.folkarts.app-main-45 D:\ARTEVA\app\src\main\res
