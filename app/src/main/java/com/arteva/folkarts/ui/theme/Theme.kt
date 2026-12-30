@@ -13,8 +13,11 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Density
 import androidx.core.view.WindowCompat
+import com.arteva.folkarts.data.AppLanguage
 
 @Immutable
 data class ArtevaExtendedColors(
@@ -101,15 +104,28 @@ object ArtevaTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalArtevaColors.current
+
+    val strings: ArtevaStrings
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalArtevaStrings.current
 }
 
 @Composable
 fun ArtevaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    fontScaleMultiplier: Float = 1.0f,
+    language: AppLanguage = AppLanguage.ENGLISH,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
     val extendedColors = if (darkTheme) DarkExtendedColors else LightExtendedColors
+    val strings = stringsForLanguage(language)
+    val currentDensity = LocalDensity.current
+    val scaledDensity = Density(
+        density = currentDensity.density,
+        fontScale = currentDensity.fontScale * fontScaleMultiplier
+    )
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -123,7 +139,11 @@ fun ArtevaTheme(
         }
     }
 
-    CompositionLocalProvider(LocalArtevaColors provides extendedColors) {
+    CompositionLocalProvider(
+        LocalArtevaColors provides extendedColors,
+        LocalArtevaStrings provides strings,
+        LocalDensity provides scaledDensity
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = ArtevaTypography,
