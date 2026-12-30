@@ -1,5 +1,6 @@
 package com.arteva.folkarts.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -11,6 +12,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,12 +44,17 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,15 +64,24 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.arteva.folkarts.data.AppSettings
+import com.arteva.folkarts.data.FavoritesStore
 import com.arteva.folkarts.data.FolkArtTradition
+import com.arteva.folkarts.data.OfflineArchiveStore
+import com.arteva.folkarts.data.ProgressStore
+import com.arteva.folkarts.data.curatedStories
 import com.arteva.folkarts.data.curatedTraditions
 import com.arteva.folkarts.ui.theme.ArtevaTheme
 import com.arteva.folkarts.ui.theme.BrownCocoa
 import com.arteva.folkarts.ui.theme.CreamBackground
 import com.arteva.folkarts.ui.theme.GoldAntique
+import com.arteva.folkarts.ui.theme.ResponsiveContainer
 import com.arteva.folkarts.ui.theme.TerracottaPrimary
 
 enum class MainTab(val label: String) {
@@ -75,23 +91,137 @@ enum class MainTab(val label: String) {
     PROFILE("Profile")
 }
 
+private sealed class OverlayScreen {
+    data class Detail(val traditionId: String) : OverlayScreen()
+    data class Story(val storyId: String) : OverlayScreen()
+    object Learn : OverlayScreen()
+    object Quiz : OverlayScreen()
+}
+
 @Composable
-fun MainShellScreen(modifier: Modifier = Modifier) {
+fun MainShellScreen(
+    settings: AppSettings = AppSettings(),
+    onUpdateSettings: (AppSettings) -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val favoritesStore = remember(context) { FavoritesStore(context) }
+    val progressStore = remember(context) { ProgressStore(context) }
+    val offlineArchiveStore = remember(context) { OfflineArchiveStore(context) }
+
     var selectedTab by rememberSaveable { mutableStateOf(MainTab.HOME) }
     var exploreCategory by rememberSaveable { mutableStateOf("All") }
     var selectedTraditionId by rememberSaveable { mutableStateOf<String?>(null) }
-    val savedIds = remember { mutableStateListOf("madhubani", "pattachitra") }
+    var selectedStoryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showLearnScreen by rememberSaveable { mutableStateOf(false) }
+    var showQuizScreen by rememberSaveable { mutableStateOf(false) }
+    val savedIds = remember {
+        mutableStateListOf<String>().apply {
+            val validIds = curatedTraditions.map { it.id }.toSet()
+            addAll(favoritesStore.loadSavedIds().filter { it in validIds })
+        }
+    }
+    var exploredIds by remember { mutableStateOf(progressStore.loadExploredTraditions()) }
+    var readStoryIds by remember { mutableStateOf(progressStore.loadReadStories()) }
+    var bestQuizScore by remember { mutableStateOf(progressStore.loadBestQuizScore()) }
+    var cacheStatus by remember { mutableStateOf(offlineArchiveStore.readCacheStatus()) }
 
-    fun toggleSaved(id: String) {
-        if (savedIds.contains(id)) savedIds.remove(id) else savedIds.add(id)
+    LaunchedEffect(Unit) {
+        val status = withContext(Dispatchers.IO) {
+            offlineArchiveStore.ensureSynced(curatedTraditions)
+            offlineArchiveStore.saveCollectionSnapshot(savedIds.toList(), curatedTraditions)
+            offlineArchiveStore.readCacheStatus()
+        }
+        cacheStatus = status
     }
 
-    val selectedTradition = remember(selectedTraditionId) {
-        curatedTraditions.find { it.id == selectedTraditionId }
+    // System hardware / gesture Back navigation across overlays and tabs
+    val canHandleBack = showQuizScreen ||
+        showLearnScreen ||
+        selectedStoryId != null ||
+        selectedTraditionId != null ||
+        selectedTab != MainTab.HOME
+
+    BackHandler(enabled = canHandleBack) {
+        when {
+            showQuizScreen -> showQuizScreen = false
+            showLearnScreen -> showLearnScreen = false
+            selectedStoryId != null -> selectedStoryId = null
+            selectedTraditionId != null -> selectedTraditionId = null
+            selectedTab != MainTab.HOME -> selectedTab = MainTab.HOME
+        }
+    }
+
+    fun syncSavedSnapshotAsync(snapshot: List<String>) {
+        coroutineScope.launch {
+            val status = withContext(Dispatchers.IO) {
+                offlineArchiveStore.saveCollectionSnapshot(snapshot, curatedTraditions)
+                offlineArchiveStore.readCacheStatus()
+            }
+            cacheStatus = status
+        }
+    }
+
+    fun openTradition(traditionId: String) {
+        exploredIds = progressStore.markTraditionExplored(traditionId)
+        selectedTraditionId = traditionId
+    }
+
+    fun openStory(storyId: String) {
+        readStoryIds = progressStore.markStoryRead(storyId)
+        selectedStoryId = storyId
+    }
+
+    fun toggleSaved(id: String) {
+        if (savedIds.contains(id)) {
+            savedIds.remove(id)
+        } else {
+            savedIds.add(id)
+        }
+        val snapshot = savedIds.toList()
+        favoritesStore.saveIds(snapshot)
+        syncSavedSnapshotAsync(snapshot)
+    }
+
+    fun clearAllSaved() {
+        savedIds.clear()
+        favoritesStore.clearAll()
+        coroutineScope.launch {
+            val status = withContext(Dispatchers.IO) {
+                offlineArchiveStore.clearSavedSnapshot()
+                offlineArchiveStore.readCacheStatus()
+            }
+            cacheStatus = status
+        }
+    }
+
+    fun clearAllAppData() {
+        savedIds.clear()
+        favoritesStore.clearAll()
+        progressStore.clearAll()
+        exploredIds = emptySet()
+        readStoryIds = emptySet()
+        bestQuizScore = 0
+        coroutineScope.launch {
+            val status = withContext(Dispatchers.IO) {
+                offlineArchiveStore.clearSavedSnapshot()
+                offlineArchiveStore.readCacheStatus()
+            }
+            cacheStatus = status
+        }
+    }
+
+    val overlayState: OverlayScreen? = when {
+        showQuizScreen -> OverlayScreen.Quiz
+        showLearnScreen -> OverlayScreen.Learn
+        selectedStoryId != null -> OverlayScreen.Story(selectedStoryId!!)
+        selectedTraditionId != null -> OverlayScreen.Detail(selectedTraditionId!!)
+        else -> null
     }
 
     AnimatedContent(
-        targetState = selectedTradition,
+        targetState = overlayState,
         transitionSpec = {
             if (targetState != null) {
                 (slideInHorizontally(tween(340, easing = FastOutSlowInEasing)) { it / 4 } +
@@ -105,69 +235,128 @@ fun MainShellScreen(modifier: Modifier = Modifier) {
                     )
             }
         },
-        label = "DetailTransition"
-    ) { detailTradition ->
-        if (detailTradition != null) {
-            ArtDetailScreen(
-                tradition = detailTradition,
-                isSaved = savedIds.contains(detailTradition.id),
-                onToggleSaved = { toggleSaved(detailTradition.id) },
-                onBackClick = { selectedTraditionId = null }
-            )
-        } else {
-            Scaffold(
-                modifier = modifier.fillMaxSize(),
-                containerColor = MaterialTheme.colorScheme.background,
-                bottomBar = {
-                    ArtevaBottomBar(
-                        selectedTab = selectedTab,
-                        onTabSelected = { selectedTab = it }
+        label = "OverlayTransition"
+    ) { currentOverlay ->
+        when (currentOverlay) {
+            is OverlayScreen.Quiz -> {
+                QuizScreen(
+                    onBackClick = { showQuizScreen = false },
+                    onQuizCompleted = { finalScore ->
+                        bestQuizScore = progressStore.recordQuizScore(finalScore)
+                    }
+                )
+            }
+            is OverlayScreen.Learn -> {
+                LearnScreen(
+                    onBackClick = { showLearnScreen = false },
+                    onOpenTradition = { traditionId ->
+                        showLearnScreen = false
+                        openTradition(traditionId)
+                    },
+                    onStartQuiz = {
+                        showLearnScreen = false
+                        showQuizScreen = true
+                    }
+                )
+            }
+            is OverlayScreen.Story -> {
+                val story = curatedStories.find { it.id == currentOverlay.storyId }
+                if (story != null) {
+                    StoryReaderScreen(
+                        story = story,
+                        onBackClick = { selectedStoryId = null },
+                        onOpenTradition = { traditionId ->
+                            selectedStoryId = null
+                            openTradition(traditionId)
+                        }
                     )
                 }
-            ) { innerPadding ->
-                Crossfade(
-                    targetState = selectedTab,
-                    animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
-                    label = "MainTabCrossfade",
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                ) { tab ->
-                    when (tab) {
-                        MainTab.HOME -> HomeScreen(
-                            savedIds = savedIds,
-                            onToggleSaved = ::toggleSaved,
-                            onTraditionClick = { selectedTraditionId = it.id },
-                            onCategorySelected = { category ->
-                                exploreCategory = category
-                                selectedTab = MainTab.EXPLORE
-                            },
-                            onExploreAllClick = {
-                                exploreCategory = "All"
-                                selectedTab = MainTab.EXPLORE
-                            },
-                            onProfileClick = { selectedTab = MainTab.PROFILE }
+            }
+            is OverlayScreen.Detail -> {
+                val detailTradition = curatedTraditions.find { it.id == currentOverlay.traditionId }
+                if (detailTradition != null) {
+                    ArtDetailScreen(
+                        tradition = detailTradition,
+                        isSaved = savedIds.contains(detailTradition.id),
+                        onToggleSaved = { toggleSaved(detailTradition.id) },
+                        onBackClick = { selectedTraditionId = null },
+                        onStoryClick = { story -> openStory(story.id) }
+                    )
+                }
+            }
+            null -> {
+                Scaffold(
+                    modifier = modifier.fillMaxSize(),
+                    containerColor = MaterialTheme.colorScheme.background,
+                    bottomBar = {
+                        ArtevaBottomBar(
+                            selectedTab = selectedTab,
+                            onTabSelected = { selectedTab = it }
                         )
-                        MainTab.EXPLORE -> ExploreScreen(
-                            selectedCategory = exploreCategory,
-                            onCategorySelected = { exploreCategory = it },
-                            savedIds = savedIds,
-                            onToggleSaved = ::toggleSaved,
-                            onTraditionClick = { selectedTraditionId = it.id }
-                        )
-                        MainTab.SAVED -> SavedTabContent(
-                            savedIds = savedIds,
-                            onToggleSaved = ::toggleSaved,
-                            onTraditionClick = { selectedTraditionId = it.id },
-                            onBrowseClick = {
-                                exploreCategory = "All"
-                                selectedTab = MainTab.EXPLORE
+                    }
+                ) { innerPadding ->
+                    Crossfade(
+                        targetState = selectedTab,
+                        animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
+                        label = "MainTabCrossfade",
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) { tab ->
+                        ResponsiveContainer {
+                            when (tab) {
+                                MainTab.HOME -> HomeScreen(
+                                    savedIds = savedIds,
+                                    onToggleSaved = ::toggleSaved,
+                                    onTraditionClick = { openTradition(it.id) },
+                                    onStoryClick = { openStory(it.id) },
+                                    onLearnClick = { showLearnScreen = true },
+                                    onQuizClick = { showQuizScreen = true },
+                                    onCategorySelected = { category ->
+                                        exploreCategory = category
+                                        selectedTab = MainTab.EXPLORE
+                                    },
+                                    onExploreAllClick = {
+                                        exploreCategory = "All"
+                                        selectedTab = MainTab.EXPLORE
+                                    },
+                                    onProfileClick = { selectedTab = MainTab.PROFILE }
+                                )
+                                MainTab.EXPLORE -> ExploreScreen(
+                                    selectedCategory = exploreCategory,
+                                    onCategorySelected = { exploreCategory = it },
+                                    savedIds = savedIds,
+                                    onToggleSaved = ::toggleSaved,
+                                    onTraditionClick = { openTradition(it.id) }
+                                )
+                                MainTab.SAVED -> SavedScreen(
+                                    savedIds = savedIds,
+                                    onToggleSaved = ::toggleSaved,
+                                    onClearAll = ::clearAllSaved,
+                                    onTraditionClick = { openTradition(it.id) },
+                                    onBrowseClick = {
+                                        exploreCategory = "All"
+                                        selectedTab = MainTab.EXPLORE
+                                    }
+                                )
+                                MainTab.PROFILE -> ProfileScreen(
+                                    savedCount = savedIds.size,
+                                    exploredCount = exploredIds.size,
+                                    storiesReadCount = readStoryIds.size,
+                                    bestQuizScore = bestQuizScore,
+                                    offlineCacheLabel = if (cacheStatus.isReady) {
+                                        "${cacheStatus.traditionCount} cached · ${cacheStatus.sizeKilobytes} KB"
+                                    } else {
+                                        "Syncing..."
+                                    },
+                                    settings = settings,
+                                    onUpdateSettings = onUpdateSettings,
+                                    onClearSavedData = ::clearAllAppData,
+                                    onOpenLearn = { showLearnScreen = true },
+                                    onStartQuiz = { showQuizScreen = true }
+                                )
                             }
-                        )
-                        MainTab.PROFILE -> ProfileTabContent(
-                            savedCount = savedIds.size,
-                            traditionsCount = curatedTraditions.size
-                        )
+                        }
                     }
                 }
             }
@@ -189,8 +378,15 @@ private fun ArtevaBottomBar(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
             tonalElevation = 0.dp
         ) {
+            val strings = ArtevaTheme.strings
             MainTab.values().forEach { tab ->
                 val isSelected = selectedTab == tab
+                val labelText = when (tab) {
+                    MainTab.HOME -> strings.tabHome
+                    MainTab.EXPLORE -> strings.tabExplore
+                    MainTab.SAVED -> strings.tabSaved
+                    MainTab.PROFILE -> strings.tabProfile
+                }
                 NavigationBarItem(
                     selected = isSelected,
                     onClick = { onTabSelected(tab) },
@@ -207,7 +403,7 @@ private fun ArtevaBottomBar(
                     },
                     label = {
                         Text(
-                            text = tab.label,
+                            text = labelText,
                             style = MaterialTheme.typography.labelSmall
                         )
                     },
@@ -432,6 +628,7 @@ private fun ExploreTabContent(
 private fun SavedTabContent(
     savedIds: List<String>,
     onToggleSaved: (String) -> Unit,
+    onClearAll: () -> Unit,
     onTraditionClick: (FolkArtTradition) -> Unit,
     onBrowseClick: () -> Unit
 ) {
@@ -445,10 +642,36 @@ private fun SavedTabContent(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            SectionHeader(
-                eyebrow = "PERSONAL ARCHIVE",
-                title = "Saved Traditions"
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Bottom
+            ) {
+                SectionHeader(
+                    eyebrow = "PERSONAL ARCHIVE",
+                    title = "Saved Traditions"
+                )
+                if (savedItems.isNotEmpty()) {
+                    Text(
+                        text = "Clear All",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .clip(MaterialTheme.shapes.small)
+                            .clickable(onClick = onClearAll)
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+        }
+        if (savedItems.isNotEmpty()) {
+            item {
+                Text(
+                    text = "${savedItems.size} ${if (savedItems.size == 1) "favourite" else "favourites"} saved locally on this device.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
         if (savedItems.isEmpty()) {
             item {
@@ -720,18 +943,14 @@ internal fun TraditionRowCard(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
+            Image(
+                painter = painterResource(id = tradition.imageRes),
+                contentDescription = "${tradition.title} folk art illustration",
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(54.dp)
+                    .size(58.dp)
                     .clip(MaterialTheme.shapes.small)
-                    .background(tradition.accent.copy(alpha = 0.14f)),
-                contentAlignment = Alignment.Center
-            ) {
-                FolkMotifArtwork(
-                    color = tradition.accent,
-                    modifier = Modifier.size(32.dp)
-                )
-            }
+            )
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(3.dp)

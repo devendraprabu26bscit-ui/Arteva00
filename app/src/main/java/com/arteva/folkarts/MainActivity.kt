@@ -12,10 +12,15 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.arteva.folkarts.data.AppSettings
+import com.arteva.folkarts.data.SettingsStore
+import com.arteva.folkarts.data.ThemeMode
 import com.arteva.folkarts.ui.screens.MainShellScreen
 import com.arteva.folkarts.ui.screens.OnboardingScreen
 import com.arteva.folkarts.ui.screens.SplashScreen
@@ -32,7 +37,25 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            ArtevaTheme {
+            val settingsStore = remember { SettingsStore(applicationContext) }
+            var settings by remember { mutableStateOf(settingsStore.load()) }
+
+            fun updateSettings(newSettings: AppSettings) {
+                settings = newSettings
+                settingsStore.save(newSettings)
+            }
+
+            val useDarkTheme = when (settings.themeMode) {
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+            }
+
+            ArtevaTheme(
+                darkTheme = useDarkTheme,
+                fontScaleMultiplier = settings.fontScale.multiplier,
+                language = settings.language
+            ) {
                 var destination by rememberSaveable { mutableStateOf(AppDestination.SPLASH) }
 
                 AnimatedContent(
@@ -65,7 +88,10 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         AppDestination.HOME -> {
-                            MainShellScreen()
+                            MainShellScreen(
+                                settings = settings,
+                                onUpdateSettings = ::updateSettings
+                            )
                         }
                     }
                 }
