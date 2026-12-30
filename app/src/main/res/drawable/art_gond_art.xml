@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Warm forest night earth -->
+    <path android:fillColor="#2D1E16" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#4A271C" android:pathData="M0,180h320v60h-320z" />
+    <!-- Gond Tree of Life canopy -->
+    <path android:fillColor="#A6442A"
+        android:pathData="M160,26C236,44 240,142 160,156C80,142 84,44 160,26Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#F5E6C4" android:strokeWidth="2.5"
+        android:pathData="M160,26C236,44 240,142 160,156C80,142 84,44 160,26Z" />
+    <!-- Stylized branch veins -->
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M160,144L160,206" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="2.8" android:strokeLineCap="round"
+        android:pathData="M160,136L116,90" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="2.8" android:strokeLineCap="round"
+        android:pathData="M160,136L204,90" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="2.4" android:strokeLineCap="round"
+        android:pathData="M160,110L160,52" />
+    <!-- Signature Gond rhythmic dots -->
+    <path android:fillColor="#FBF5EB" android:pathData="M160,40a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M128,64a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M192,64a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#F5E6C4" android:pathData="M112,102a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#F5E6C4" android:pathData="M208,102a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <path android:fillColor="#E8C068" android:pathData="M138,118a4.5,4.5 0 1,0 0,9a4.5,4.5 0 1,0 0,-9z" />
+    <path android:fillColor="#E8C068" android:pathData="M182,118a4.5,4.5 0 1,0 0,9a4.5,4.5 0 1,0 0,-9z" />
+    <!-- Side Gond bird & leaf silhouettes -->
+    <path android:fillColor="#C5932C" android:pathData="M48,144C64,124 84,124 88,150C70,162 52,160 48,144Z" />
+    <path android:fillColor="#C5932C" android:pathData="M272,144C256,124 236,124 232,150C250,162 268,160 272,144Z" />
+</vector>
