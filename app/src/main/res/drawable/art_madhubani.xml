@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Handmade paper background -->
+    <path android:fillColor="#F5ECDD" android:pathData="M0,0h320v240h-320z" />
+    <!-- Double Mithila border -->
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="3.5"
+        android:pathData="M14,14h292v212h-292z" />
+    <path android:fillColor="#00000000" android:strokeColor="#A6442A" android:strokeWidth="2.5"
+        android:pathData="M24,24h272v192h-272z" />
+    <!-- Lotus mandala petals -->
+    <path android:fillColor="#A6442A"
+        android:pathData="M160,44C186,74 186,104 160,120C134,104 134,74 160,44Z" />
+    <path android:fillColor="#A6442A"
+        android:pathData="M160,196C186,166 186,136 160,120C134,136 134,166 160,196Z" />
+    <path android:fillColor="#C5932C"
+        android:pathData="M84,120C114,94 144,94 160,120C144,146 114,146 84,120Z" />
+    <path android:fillColor="#C5932C"
+        android:pathData="M236,120C206,94 176,94 160,120C176,146 206,146 236,120Z" />
+    <!-- Bold black outlines -->
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="2.2"
+        android:pathData="M160,44C186,74 186,104 160,120C134,104 134,74 160,44Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="2.2"
+        android:pathData="M160,196C186,166 186,136 160,120C134,136 134,166 160,196Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="2.2"
+        android:pathData="M84,120C114,94 144,94 160,120C144,146 114,146 84,120Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="2.2"
+        android:pathData="M236,120C206,94 176,94 160,120C176,146 206,146 236,120Z" />
+    <!-- Corner lotus motifs -->
+    <path android:fillColor="#7D2E1A" android:pathData="M48,48a10,10 0 1,0 0,20a10,10 0 1,0 0,-20z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M272,48a10,10 0 1,0 0,20a10,10 0 1,0 0,-20z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M48,172a10,10 0 1,0 0,20a10,10 0 1,0 0,-20z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M272,172a10,10 0 1,0 0,20a10,10 0 1,0 0,-20z" />
+    <!-- Center medallion -->
+    <path android:fillColor="#FBF5EB" android:pathData="M160,98a22,22 0 1,0 0,44a22,22 0 1,0 0,-44z" />
+    <path android:fillColor="#00000000" android:strokeColor="#2D1E16" android:strokeWidth="2.2"
+        android:pathData="M160,98a22,22 0 1,0 0,44a22,22 0 1,0 0,-44z" />
+    <path android:fillColor="#A6442A" android:pathData="M160,108a12,12 0 1,0 0,24a12,12 0 1,0 0,-24z" />
+</vector>
