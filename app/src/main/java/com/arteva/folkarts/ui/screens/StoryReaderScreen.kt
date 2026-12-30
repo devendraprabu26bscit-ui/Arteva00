@@ -44,6 +44,7 @@ import com.arteva.folkarts.data.curatedTraditions
 import com.arteva.folkarts.ui.theme.ArtevaTheme
 import com.arteva.folkarts.ui.theme.BrownEspresso
 import com.arteva.folkarts.ui.theme.CreamBackground
+import com.arteva.folkarts.ui.theme.FolkArtImage
 import com.arteva.folkarts.ui.theme.GoldAntique
 import com.arteva.folkarts.ui.theme.GoldChampagne
 
@@ -76,9 +77,10 @@ fun StoryReaderScreen(
                         .background(BrownEspresso)
                 ) {
                     if (linkedTradition != null) {
-                        Image(
-                            painter = painterResource(id = linkedTradition.imageRes),
-                            contentDescription = "${linkedTradition.title} illustration",
+                        FolkArtImage(
+                            imageUrl = linkedTradition.imageUrl,
+                            fallbackRes = linkedTradition.imageRes,
+                            contentDescription = "${linkedTradition.title} photograph",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()
                         )

@@ -73,6 +73,7 @@ import com.arteva.folkarts.ui.theme.ArtevaTheme
 import com.arteva.folkarts.ui.theme.BrownCocoa
 import com.arteva.folkarts.ui.theme.BrownEspresso
 import com.arteva.folkarts.ui.theme.CreamBackground
+import com.arteva.folkarts.ui.theme.FolkArtImage
 import com.arteva.folkarts.ui.theme.GoldAntique
 import com.arteva.folkarts.ui.theme.GoldChampagne
 import com.arteva.folkarts.ui.theme.TerracottaPrimary
@@ -589,9 +590,10 @@ private fun FeaturedArtCard(
                     .fillMaxWidth()
                     .height(132.dp)
             ) {
-                Image(
-                    painter = painterResource(id = tradition.imageRes),
-                    contentDescription = "${tradition.title} folk art illustration",
+                FolkArtImage(
+                    imageUrl = tradition.imageUrl,
+                    fallbackRes = tradition.imageRes,
+                    contentDescription = "${tradition.title} folk art photograph",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )

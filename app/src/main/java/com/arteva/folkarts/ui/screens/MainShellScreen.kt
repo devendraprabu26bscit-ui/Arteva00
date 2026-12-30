@@ -80,6 +80,7 @@ import com.arteva.folkarts.data.curatedTraditions
 import com.arteva.folkarts.ui.theme.ArtevaTheme
 import com.arteva.folkarts.ui.theme.BrownCocoa
 import com.arteva.folkarts.ui.theme.CreamBackground
+import com.arteva.folkarts.ui.theme.FolkArtImage
 import com.arteva.folkarts.ui.theme.GoldAntique
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
 import com.arteva.folkarts.ui.theme.TerracottaPrimary
@@ -943,9 +944,10 @@ internal fun TraditionRowCard(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(id = tradition.imageRes),
-                contentDescription = "${tradition.title} folk art illustration",
+            FolkArtImage(
+                imageUrl = tradition.imageUrl,
+                fallbackRes = tradition.imageRes,
+                contentDescription = "${tradition.title} folk art photograph",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(58.dp)

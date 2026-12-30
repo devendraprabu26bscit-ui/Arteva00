@@ -48,6 +48,7 @@ import com.arteva.folkarts.data.curatedTraditions
 import com.arteva.folkarts.ui.theme.ArtevaTheme
 import com.arteva.folkarts.ui.theme.BrownEspresso
 import com.arteva.folkarts.ui.theme.CreamBackground
+import com.arteva.folkarts.ui.theme.FolkArtImage
 import com.arteva.folkarts.ui.theme.GoldAntique
 import com.arteva.folkarts.ui.theme.GoldChampagne
 
@@ -80,9 +81,10 @@ fun ArtDetailScreen(
                         .fillMaxWidth()
                         .height(276.dp)
                 ) {
-                    Image(
-                        painter = painterResource(id = tradition.imageRes),
-                        contentDescription = "${tradition.title} folk art illustration",
+                    FolkArtImage(
+                        imageUrl = tradition.imageUrl,
+                        fallbackRes = tradition.imageRes,
+                        contentDescription = "${tradition.title} folk art photograph",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
