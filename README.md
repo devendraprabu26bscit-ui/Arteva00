@@ -113,6 +113,45 @@ d:\ARTEVA\
     └── ArtevaDataTest.kt             # 6 unit tests validating data, search, quiz & localization
 ```
 
+### App Navigation & Data Flow
+
+```mermaid
+flowchart TD
+    Launch["App Launch (MainActivity)"] --> LoadSettings["Load SettingsStore (Theme, Font Scale, Language)"]
+    LoadSettings --> Splash["SplashScreen (Animated Logo & Mandala)"]
+    Splash --> Onboarding["OnboardingScreen (3-Page Swipeable Intro)"]
+    Onboarding --> Shell["MainShellScreen (Bottom Nav + BackHandler)"]
+
+    Shell --> Home["HomeScreen"]
+    Shell --> Explore["ExploreScreen"]
+    Shell --> Saved["SavedScreen"]
+    Shell --> Profile["ProfileScreen"]
+
+    Home --> Search["Instant Search + 6 Category Filters"]
+    Explore --> Search
+    Search --> Detail["ArtDetailScreen"]
+    Home --> Story["StoryReaderScreen"]
+    Detail --> Story
+    Story --> Detail
+
+    Home --> Learn["LearnScreen (Explanations & Facts)"]
+    Home --> Quiz["QuizScreen (8 Questions & Results)"]
+    Learn --> Quiz
+    Learn --> Detail
+    Saved --> Detail
+
+    Detail -. "bookmark toggle" .-> FavStore[("FavoritesStore (SharedPreferences)")]
+    Saved -. "read / remove / clear" .-> FavStore
+    Detail -. "mark explored" .-> ProgStore[("ProgressStore (SharedPreferences)")]
+    Story -. "mark read" .-> ProgStore
+    Quiz -. "save best score" .-> ProgStore
+    Profile -. "update theme / font / lang" .-> SetStore[("SettingsStore (SharedPreferences)")]
+    Profile -. "read stats & progress" .-> ProgStore
+    Profile -. "read saved count" .-> FavStore
+    Shell -. "Dispatchers.IO sync" .-> OfflineCache[("OfflineArchiveStore (Internal JSON)")]
+    FolkImg["FolkArtImage (Coil)"] -. "online photo / offline vector fallback" .-> Detail
+```
+
 ### Local Storage Schemas
 
 1. **`arteva_favorites_prefs`** (`SharedPreferences`)
