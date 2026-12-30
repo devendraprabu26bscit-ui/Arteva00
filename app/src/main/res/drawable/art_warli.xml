@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Red ochre mud-wall canvas -->
+    <path android:fillColor="#8B3A24" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="2" android:strokeAlpha="0.6"
+        android:pathData="M18,18h284v204h-284z" />
+    <!-- Concentric Tarpa harvest circle -->
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="2.5"
+        android:pathData="M160,44a76,76 0 1,0 0,152a76,76 0 1,0 0,-152z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="1.8"
+        android:pathData="M160,72a48,48 0 1,0 0,96a48,48 0 1,0 0,-96z" />
+    <!-- Classic Warli triangular figures -->
+    <!-- Top -->
+    <path android:fillColor="#FBF5EB" android:pathData="M160,56L172,70L148,70Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M160,84L172,70L148,70Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M160,45a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <!-- Bottom -->
+    <path android:fillColor="#FBF5EB" android:pathData="M160,156L172,170L148,170Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M160,184L172,170L148,170Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M160,145a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <!-- Left -->
+    <path android:fillColor="#FBF5EB" android:pathData="M98,108L110,122L86,122Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M98,136L110,122L86,122Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M98,97a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <!-- Right -->
+    <path android:fillColor="#FBF5EB" android:pathData="M222,108L234,122L210,122Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M222,136L234,122L210,122Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M222,97a5,5 0 1,0 0,10a5,5 0 1,0 0,-10z" />
+    <!-- Center sun & mountains -->
+    <path android:fillColor="#F5E6C4" android:pathData="M160,106a14,14 0 1,0 0,28a14,14 0 1,0 0,-28z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M34,196L56,162L78,196Z" />
+    <path android:fillColor="#FBF5EB" android:pathData="M242,196L264,162L286,196Z" />
+</vector>
