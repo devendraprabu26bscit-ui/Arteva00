@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Handloom indigo-brown base -->
+    <path android:fillColor="#3A261D" android:pathData="M0,0h320v240h-320z" />
+    <!-- Terracotta weave bands -->
+    <path android:fillColor="#A6442A" android:pathData="M0,0h320v26h-320z" />
+    <path android:fillColor="#A6442A" android:pathData="M0,214h320v26h-320z" />
+    <!-- Outer double-ikat stepped diamond -->
+    <path android:fillColor="#7D2E1A" android:pathData="M160,34L266,120L160,206L54,120Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="3.5" android:strokeLineJoin="round"
+        android:pathData="M160,44L254,120L160,196L66,120Z" />
+    <!-- Middle gold diamond -->
+    <path android:fillColor="#C5932C" android:pathData="M160,64L230,120L160,176L90,120Z" />
+    <!-- Inner cream motif -->
+    <path android:fillColor="#FBF5EB" android:pathData="M160,84L204,120L160,156L116,120Z" />
+    <path android:fillColor="#A6442A" android:pathData="M160,100L184,120L160,140L136,120Z" />
+    <path android:fillColor="#E8C068" android:pathData="M160,111a9,9 0 1,0 0,18a9,9 0 1,0 0,-18z" />
+    <!-- Side ikat chevrons -->
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="3"
+        android:pathData="M14,88L40,120L14,152" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="3"
+        android:pathData="M306,88L280,120L306,152" />
+</vector>
