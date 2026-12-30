@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Cream palace courtyard backdrop -->
+    <path android:fillColor="#F5ECDD" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#243B53" android:pathData="M0,188h320v52h-320z" />
+    <!-- Glazed Jaipur quartz vase -->
+    <path android:fillColor="#243B53"
+        android:pathData="M138,48L182,48L174,78C226,102 222,182 182,198L138,198C98,182 94,102 146,78Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#C5932C" android:strokeWidth="2.8"
+        android:pathData="M138,48L182,48L174,78C226,102 222,182 182,198L138,198C98,182 94,102 146,78Z" />
+    <!-- Decorative rim -->
+    <path android:fillColor="#C5932C" android:pathData="M130,38h60v12h-60z" />
+    <!-- Floral arabesque medallion -->
+    <path android:fillColor="#FBF5EB" android:pathData="M160,104a26,26 0 1,0 0,52a26,26 0 1,0 0,-52z" />
+    <path android:fillColor="#A6442A" android:pathData="M160,114a16,16 0 1,0 0,32a16,16 0 1,0 0,-32z" />
+    <path android:fillColor="#E8C068" android:pathData="M160,122a8,8 0 1,0 0,16a8,8 0 1,0 0,-16z" />
+    <!-- Delicate side petals -->
+    <path android:fillColor="#F5E6C4" android:pathData="M122,124a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
+    <path android:fillColor="#F5E6C4" android:pathData="M198,124a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
+</vector>
