@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Warm ochre-terracotta sunset sky -->
+    <path android:fillColor="#7D2E1A" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#A6442A" android:pathData="M0,0h320v140h-320z" />
+    <!-- Sun halo -->
+    <path android:fillColor="#C5932C" android:fillAlpha="0.28"
+        android:pathData="M160,26a88,88 0 1,0 0,176a88,88 0 1,0 0,-176z" />
+    <path android:fillColor="#00000000" android:strokeColor="#F5E6C4" android:strokeWidth="1.5" android:strokeAlpha="0.5"
+        android:pathData="M160,36a78,78 0 1,0 0,156a78,78 0 1,0 0,-156z" />
+    <!-- Floral spire crowning the karagam pot -->
+    <path android:fillColor="#E8C068"
+        android:pathData="M160,24L184,96L136,96Z" />
+    <path android:fillColor="#FBF5EB"
+        android:pathData="M160,38L174,88L146,88Z" />
+    <path android:fillColor="#A6442A" android:pathData="M160,20a7,7 0 1,0 0,14a7,7 0 1,0 0,-14z" />
+    <!-- Jasmine garland ring -->
+    <path android:fillColor="#FBF5EB" android:pathData="M126,90h68v14h-68z" />
+    <!-- Balanced earthen karagam pot -->
+    <path android:fillColor="#2D1E16"
+        android:pathData="M160,96a48,48 0 1,0 0,96a48,48 0 1,0 0,-96z" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="3"
+        android:pathData="M160,96a48,48 0 1,0 0,96a48,48 0 1,0 0,-96z" />
+    <!-- Decorative painted folk band -->
+    <path android:fillColor="#A6442A" android:pathData="M114,134h92v20h-92z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="2.2"
+        android:pathData="M124,144L136,136L148,144L160,136L172,144L184,136L196,144" />
+    <!-- Graceful supporting arc -->
+    <path android:fillColor="#00000000" android:strokeColor="#F5E6C4" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M96,214C122,184 198,184 224,214" />
+</vector>
