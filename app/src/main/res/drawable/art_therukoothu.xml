@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Dramatic night stage backdrop -->
+    <path android:fillColor="#3A1B14" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M0,0L70,0L50,240L0,240Z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M320,0L250,0L270,240L320,240Z" />
+    <!-- Glowing spotlight arch -->
+    <path android:fillColor="#A6442A" android:fillAlpha="0.45"
+        android:pathData="M80,220L80,106A80,80 0 0,1 240,106L240,220Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#C5932C" android:strokeWidth="2.5"
+        android:pathData="M80,220L80,106A80,80 0 0,1 240,106L240,220" />
+    <!-- Ornate Therukoothu crown (kireedam) -->
+    <path android:fillColor="#C5932C"
+        android:pathData="M104,158L94,88L128,116L160,46L192,116L226,88L216,158Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="2.2" android:strokeLineJoin="round"
+        android:pathData="M104,158L94,88L128,116L160,46L192,116L226,88L216,158Z" />
+    <!-- Mirror & gilt gems -->
+    <path android:fillColor="#FBF5EB" android:pathData="M160,82L173,108L160,134L147,108Z" />
+    <path android:fillColor="#7D2E1A" android:pathData="M160,92L168,108L160,124L152,108Z" />
+    <path android:fillColor="#F5E6C4" android:pathData="M118,124a7,7 0 1,0 0,14a7,7 0 1,0 0,-14z" />
+    <path android:fillColor="#F5E6C4" android:pathData="M202,124a7,7 0 1,0 0,14a7,7 0 1,0 0,-14z" />
+    <!-- Crown base band -->
+    <path android:fillColor="#FBF5EB" android:pathData="M102,158h116v18h-116z" />
+    <path android:fillColor="#A6442A" android:pathData="M108,163h104v8h-104z" />
+    <!-- Stage lamps -->
+    <path android:fillColor="#E8C068" android:pathData="M62,196a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
+    <path android:fillColor="#E8C068" android:pathData="M258,196a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
+    <path android:fillColor="#C5932C" android:pathData="M34,210h252v10h-252z" />
+</vector>
