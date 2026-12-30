@@ -2,6 +2,7 @@ package com.arteva.folkarts.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -46,6 +47,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -53,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import com.arteva.folkarts.data.FolkArtTradition
 import com.arteva.folkarts.data.artevaCategories
 import com.arteva.folkarts.data.curatedTraditions
+import com.arteva.folkarts.data.filterTraditions
 import com.arteva.folkarts.ui.theme.ArtevaTheme
 import com.arteva.folkarts.ui.theme.BrownEspresso
 import com.arteva.folkarts.ui.theme.BrownUmber
@@ -61,6 +65,7 @@ import com.arteva.folkarts.ui.theme.GoldAntique
 import com.arteva.folkarts.ui.theme.GoldChampagne
 import com.arteva.folkarts.ui.theme.TerracottaDeep
 import com.arteva.folkarts.ui.theme.TerracottaPrimary
+import com.arteva.folkarts.ui.theme.rememberAdaptiveColumns
 
 @Composable
 fun ExploreScreen(
@@ -73,18 +78,14 @@ fun ExploreScreen(
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
     val categories = remember { listOf("All") + artevaCategories.map { it.name } }
+    val columns = rememberAdaptiveColumns()
 
     val filteredTraditions = remember(selectedCategory, searchQuery) {
-        val query = searchQuery.trim()
-        curatedTraditions.filter { item ->
-            val matchesCategory = selectedCategory == "All" || item.category == selectedCategory
-            val matchesQuery = query.isEmpty() ||
-                item.title.contains(query, ignoreCase = true) ||
-                item.origin.contains(query, ignoreCase = true) ||
-                item.category.contains(query, ignoreCase = true) ||
-                item.description.contains(query, ignoreCase = true)
-            matchesCategory && matchesQuery
-        }
+        filterTraditions(
+            traditions = curatedTraditions,
+            query = searchQuery,
+            category = selectedCategory
+        )
     }
 
     LazyColumn(
@@ -113,13 +114,13 @@ fun ExploreScreen(
                                 .background(GoldAntique)
                         )
                         Text(
-                            text = "DISCOVERY ARCHIVE",
+                            text = ArtevaTheme.strings.discoveryArchive,
                             style = MaterialTheme.typography.labelMedium,
                             color = GoldAntique
                         )
                     }
                     Text(
-                        text = "Explore Folk Arts",
+                        text = ArtevaTheme.strings.exploreTitle,
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -158,10 +159,8 @@ fun ExploreScreen(
             ) {
                 items(categories) { category ->
                     val isSelected = selectedCategory == category
-                    val count = if (category == "All") {
-                        curatedTraditions.size
-                    } else {
-                        curatedTraditions.count { it.category == category }
+                    val count = remember(searchQuery, category) {
+                        filterTraditions(curatedTraditions, searchQuery, category).size
                     }
                     FilterChip(
                         selected = isSelected,
@@ -241,7 +240,7 @@ fun ExploreScreen(
                 }
             }
         } else {
-            val rows = filteredTraditions.chunked(2)
+            val rows = filteredTraditions.chunked(columns)
             items(rows) { rowItems ->
                 Row(
                     modifier = Modifier
@@ -258,7 +257,7 @@ fun ExploreScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
-                    if (rowItems.size == 1) {
+                    repeat((columns - rowItems.size).coerceAtLeast(0)) {
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 }
@@ -291,30 +290,35 @@ private fun DiscoveryImageCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(142.dp)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                tradition.accent,
-                                tradition.accent.copy(alpha = 0.78f),
-                                BrownEspresso.copy(alpha = 0.88f)
+                    .height(136.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = tradition.imageRes),
+                    contentDescription = "${tradition.title} folk art illustration",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    BrownEspresso.copy(alpha = 0.36f),
+                                    Color.Transparent,
+                                    BrownEspresso.copy(alpha = 0.22f)
+                                )
                             )
                         )
-                    )
-                    .padding(10.dp)
-            ) {
-                TraditionIllustration(
-                    id = tradition.id,
-                    modifier = Modifier
-                        .size(92.dp)
-                        .align(Alignment.Center)
                 )
 
                 // Category badge
                 Surface(
                     shape = CircleShape,
-                    color = CreamBackground.copy(alpha = 0.22f),
-                    modifier = Modifier.align(Alignment.TopStart)
+                    color = BrownEspresso.copy(alpha = 0.45f),
+                    modifier = Modifier
+                        .padding(10.dp)
+                        .align(Alignment.TopStart)
                 ) {
                     Text(
                         text = tradition.category.uppercase(),
@@ -327,9 +331,10 @@ private fun DiscoveryImageCard(
                 // Bookmark circle
                 Box(
                     modifier = Modifier
+                        .padding(10.dp)
                         .size(32.dp)
                         .clip(CircleShape)
-                        .background(BrownEspresso.copy(alpha = 0.42f))
+                        .background(BrownEspresso.copy(alpha = 0.48f))
                         .clickable(onClick = onToggleSaved)
                         .align(Alignment.TopEnd),
                     contentAlignment = Alignment.Center
