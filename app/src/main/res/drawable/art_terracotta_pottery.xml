@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <!-- Warm kiln sandstone backdrop -->
+    <path android:fillColor="#5E3524" android:pathData="M0,0h320v240h-320z" />
+    <path android:fillColor="#3E2115" android:pathData="M0,188h320v52h-320z" />
+    <!-- Soft ochre sun disc -->
+    <path android:fillColor="#C5932C" android:fillAlpha="0.22"
+        android:pathData="M160,26a88,88 0 1,0 0,176a88,88 0 1,0 0,-176z" />
+    <!-- Bankura terracotta vessel -->
+    <path android:fillColor="#A6442A"
+        android:pathData="M126,56L194,56L182,82C232,108 226,184 184,198L136,198C94,184 88,108 138,82Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#F5E6C4" android:strokeWidth="2.5"
+        android:pathData="M126,56L194,56L182,82C232,108 226,184 184,198L136,198C94,184 88,108 138,82Z" />
+    <!-- Sculpted rim -->
+    <path android:fillColor="#C5932C" android:pathData="M118,46h84v14h-84z" />
+    <!-- Stamped geometric clay bands -->
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="2.5"
+        android:pathData="M108,128h104" />
+    <path android:fillColor="#00000000" android:strokeColor="#E8C068" android:strokeWidth="2.2"
+        android:pathData="M114,144L130,134L146,144L160,134L174,144L190,134L206,144" />
+    <path android:fillColor="#00000000" android:strokeColor="#FBF5EB" android:strokeWidth="2.5"
+        android:pathData="M110,158h100" />
+    <!-- Center diamond stamp -->
+    <path android:fillColor="#F5E6C4" android:pathData="M160,96L172,110L160,124L148,110Z" />
+</vector>
